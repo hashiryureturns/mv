@@ -18,7 +18,7 @@ const N = WORKS.length, END = N + 1;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const TOUCH = matchMedia('(hover: none)').matches;
-const START = w => w.startAt ?? 60;
+const START = w => w.startAt ?? 0;
 const S = { muted: false, s: 0, target: 0, anchor: 0, focus: -1, lastInput: 0, narrow: false, SP: 22, sheet: null, auto: false, mx: 0, my: 0, hover: -1 };
 
 /* ------------------------------------------------------------------ page text */
@@ -252,15 +252,22 @@ async function startHover(i) {
     host: 'https://www.youtube-nocookie.com', videoId: w.yt, width: HV.W, height: HV.H,
     playerVars: { autoplay: 1, start: Math.floor(START(w)), controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, mute: silent() ? 1 : 0 },
     events: {
-      onReady: e => { e.target.setVolume(40); silent() ? e.target.mute() : e.target.unMute(); e.target.playVideo(); },
+      onReady: e => { noCaptions(e.target); e.target.setVolume(40); silent() ? e.target.mute() : e.target.unMute(); e.target.playVideo(); },
       onStateChange: e => {
         if (HV.i !== i) return;
         // the player's own title bar shows for a moment when it starts; wait it out before showing the picture
+        if (e.data === 1) noCaptions(e.target);
         if (e.data === 1 && !HV.on) { HV.on = true; if (vidPanel?.i === i) vid.currentTime = 0; setTimeout(() => HV.i === i && hoverStage.classList.add('on'), 600); }
         if (e.data === 0) { e.target.seekTo(START(w), true); e.target.playVideo(); }   // loop instead of showing suggestions
       },
     },
   });
+}
+
+/* The viewer's own caption setting follows them into embeds; the hover player is too small for it.
+   Captions load only once playback starts, so this is called again then. */
+function noCaptions(pl) {
+  try { pl.unloadModule('captions'); pl.unloadModule('cc'); pl.setOption('captions', 'track', {}); } catch (e) {}
 }
 
 /* Projective map from the player's rectangle onto the quad the panel covers (corners clockwise from top left). */
@@ -337,13 +344,15 @@ function updateAmbient(now, q) {
 
 /* ------------------------------------------------------------------ sound: browsers allow it only after a click or a key */
 const btnSound = $('#btnSound');
+$('#enter').onclick = () => { S.muted = false; btnSound.dataset.ready = 1; $('#loader').classList.add('done'); paintSound(); };
+$('#enterQuiet').onclick = () => { S.muted = true; btnSound.dataset.ready = 1; $('#loader').classList.add('done'); paintSound(); };
 function paintSound() {
   const on = !silent();
   btnSound.setAttribute('aria-pressed', on);
   btnSound.textContent = !activated() ? 'Sound: click to enable' : on ? 'Sound on' : 'Sound off';
   if (HV.player?.mute) on ? HV.player.unMute() : HV.player.mute();
 }
-btnSound.onclick = () => { if (activated() && btnSound.dataset.ready) S.muted = !S.muted; else S.muted = false; btnSound.dataset.ready = 1; paintSound(); };
+btnSound.onclick = () => { if (btnSound.dataset.ready) S.muted = !S.muted; else S.muted = false; btnSound.dataset.ready = 1; paintSound(); };
 addEventListener('pointerdown', () => setTimeout(paintSound), true);
 addEventListener('keydown', () => setTimeout(paintSound), true);
 if (TOUCH) btnSound.hidden = true; else paintSound();
@@ -575,8 +584,10 @@ if (GL_OK) {
     addEventListener('resize', layout);
     addEventListener('hashchange', () => { const k = fromHash(); if (k && k !== S.focus) go(k); });
     requestAnimationFrame(frame);
-    $('#loader').classList.add('done');
+    // the click on Enter is what lets the browser play sound later, so it stays even once everything has loaded
+    $('#loader').classList.add('ready');
+    $('#enter').focus();
   });
 } else {
-  S.sheet = 'index'; $('#loader').classList.add('done');
+  S.sheet = 'index'; $('#loader').classList.add('ready');
 }

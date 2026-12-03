@@ -1,7 +1,7 @@
 """Make the gallery's media from the finals in the music-videos repo.
 
 For each work: assets/posters/<id>.jpg (the YouTube thumbnail at 1280x720),
-assets/loops/<id>.mp4 (a silent 8 s loop the panel plays, 854x480) and an accent
+assets/loops/<id>.mp4 (a silent 8 s loop from the work's startAt, 854x480) and an accent
 colour taken from the poster, written to js/media.js.
 
 Run from the site root:
@@ -13,6 +13,7 @@ Needs imageio-ffmpeg and Pillow.
 import colorsys
 import glob
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -25,18 +26,26 @@ MV = SITE.parent / "music-videos"
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 LOOP_SECONDS = 8
 
-# id: (song folder, video file pattern, thumbnail pattern, second the loop starts at)
+# id: (song folder, video file pattern, thumbnail pattern). The loop starts at the work's startAt in js/works.js.
 SOURCES = {
-    "0009": ("0009-en-little-marionette", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0008": ("0008-en-rapier-rouge", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0007": ("0007-en-butterfly-dream", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0006": ("0006-en-steel-in-bloom", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0005": ("0005-en-out-of-my-way", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0004": ("0004-en-not-alone", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0003": ("0003-en-hamburger-hamburger", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0002": ("0002-fr-je-marrete-pas", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "0001": ("0001-jp-doji-setsuzoku", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
+    "0009": ("0009-en-little-marionette", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0008": ("0008-en-rapier-rouge", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0007": ("0007-en-butterfly-dream", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0006": ("0006-en-steel-in-bloom", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0005": ("0005-en-out-of-my-way", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0004": ("0004-en-not-alone", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0003": ("0003-en-hamburger-hamburger", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0002": ("0002-fr-je-marrete-pas", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0001": ("0001-jp-doji-setsuzoku", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
 }
+
+
+def start_of(wid):
+    text = (SITE / "js" / "works.js").read_text()
+    m = re.search(r"id: '%s',.*?startAt: (\d+)" % re.escape(wid), text, re.S)
+    if not m:
+        sys.exit(f"{wid}: no startAt in js/works.js")
+    return int(m.group(1))
 
 
 def one(folder, pattern):
@@ -77,7 +86,8 @@ def main():
         media = json.loads(media_js.read_text().split("=", 1)[1].rstrip().rstrip(";"))
 
     for wid in ids:
-        folder, vpat, tpat, at = SOURCES[wid]
+        folder, vpat, tpat = SOURCES[wid]
+        at = start_of(wid)
         poster = SITE / "assets" / "posters" / f"{wid}.jpg"
         loop = SITE / "assets" / "loops" / f"{wid}.mp4"
 

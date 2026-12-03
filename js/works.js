@@ -11,7 +11,7 @@
    length  m:ss
    tools   product names, as in the YouTube title
    desc    one or two lines
-   startAt optional; second the hover sound starts from (default 60, where build_media.py cuts the loop)
+   startAt second the first chorus starts, rounded down. The hover sound and the loop both start here
    accent  optional; overrides the colour build_media.py took from the poster (js/media.js)
 */
 window.SITE = {
@@ -30,47 +30,47 @@ window.SITE = {
 window.WORKS = [
   {
     id: '0009', label: 'MV 0009', title: 'Little Marionette', lang: 'EN', kind: 'mv',
-    yt: 'Gyb7VqaP9f4', length: '3:28', tools: ['Suno', 'ChatGPT', 'Vidu'],
+    yt: 'Gyb7VqaP9f4', length: '3:28', startAt: 69, tools: ['Suno', 'ChatGPT', 'Vidu'],
     desc: 'A type-first MV. The lyric is the picture: words hung on threads, pulled, cut and swapped a letter at a time.',
   },
   {
     id: '0008', label: 'MV 0008', title: 'Rapier Rouge', lang: 'EN', kind: 'mv',
-    yt: 'TbV_F9KWWFE', length: '3:02', tools: ['Suno', 'ChatGPT', 'Vidu'],
+    yt: 'TbV_F9KWWFE', length: '3:02', startAt: 65, tools: ['Suno', 'ChatGPT', 'Vidu'],
     desc: 'Three musketeers, as women, summoned into another world under two moons.',
   },
   {
     id: '0007', label: 'MV 0007', title: 'Butterfly Dream', lang: 'EN', kind: 'mv',
-    yt: '7o0hsSCX9jA', length: '3:30', tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: '7o0hsSCX9jA', length: '3:30', startAt: 43, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'A magician performs her illusions, and every door she opens is another world: red, jade, gold, white.',
   },
   {
     id: '0006', label: 'MV 0006', title: 'Steel in Bloom', lang: 'EN', kind: 'mv',
-    yt: 'CfOGKtH2vKI', length: '3:38', tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: 'CfOGKtH2vKI', length: '3:38', startAt: 68, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'A spy story in a near-future city, played as a fighting game: a select screen, rounds, a boss, K.O.',
   },
   {
     id: '0005', label: 'MV 0005', title: 'Out of My Way!', lang: 'EN', kind: 'mv',
-    yt: 'tDfSh5x6Gh8', length: '2:26', tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: 'tDfSh5x6Gh8', length: '2:26', startAt: 35, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'A space opera at 172 BPM. The hero is a hedgehog: small, bossy, sweet, in a red cape.',
   },
   {
     id: '0004', label: 'MV 0004', title: 'Not Alone', lang: 'EN', kind: 'mv',
-    yt: '_w9ba2ul8fI', length: '3:22', tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: '_w9ba2ul8fI', length: '3:22', startAt: 49, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'The quiet side of a hero\'s journey. Grand and a little sad, then forward.',
   },
   {
     id: '0003', label: 'MV 0003', title: 'Hamburger Hamburger', lang: 'EN', kind: 'mv',
-    yt: 'S67cE91-6NI', length: '2:36', tools: ['Gemini', 'Seedance'],
+    yt: 'S67cE91-6NI', length: '2:36', startAt: 39, tools: ['Gemini', 'Seedance'],
     desc: 'Two small kids who want hamburgers, dinosaurs and anything in reach, and two parents who keep losing.',
   },
   {
     id: '0002', label: 'MV 0002', title: 'Je m\'arrête pas', sub: 'I Don\'t Stop', lang: 'FR', kind: 'mv',
-    yt: '472scJ16qbg', length: '2:07', tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: '472scJ16qbg', length: '2:07', startAt: 33, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'An isekai adventure in a medieval France of swords and magic that doesn\'t keep to its own rules.',
   },
   {
     id: '0001', label: 'MV 0001', title: '同時接続10人', sub: 'About Ten Online', lang: 'JP', kind: 'mv',
-    yt: '-LidPJsmBTc', length: '2:48', tools: ['Suno', 'Midjourney', 'Seedance'],
+    yt: '-LidPJsmBTc', length: '2:48', startAt: 37, tools: ['Suno', 'Midjourney', 'Seedance'],
     desc: 'One room, a home office: he writes for hundreds and streams mahjong for ten.',
   },
 ];
