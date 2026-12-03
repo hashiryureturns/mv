@@ -55,7 +55,7 @@ window.WORKS = [
   },
   {
     id: '0004', label: 'MV 0004', title: 'Not Alone', lang: 'EN', kind: 'mv',
-    yt: '_w9ba2ul8fI', length: '3:22', startAt: 49, tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: '_w9ba2ul8fI', length: '3:22', startAt: 48, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'The quiet side of a hero\'s journey. Grand and a little sad, then forward.',
   },
   {
