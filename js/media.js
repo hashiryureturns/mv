@@ -26,8 +26,5 @@ window.MEDIA = {
   },
   "0001": {
     "accent": "#de5ea9"
-  },
-  "wanted-by-heaven": {
-    "accent": "#6e91cf"
   }
 };

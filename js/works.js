@@ -2,11 +2,11 @@
    then run tools/build_media.py to make its poster, its loop and its accent colour.
 
    id      names the media: assets/posters/<id>.jpg and assets/loops/<id>.mp4
-   label   small line over the title ("MV 0009", "Audio release")
+   label   small line over the title ("MV 0009")
    title   as sung
    sub     English title when the song is not in English (optional)
    lang    EN / JP / FR
-   kind    'mv' or 'audio' (an audio release: a visualizer, not a full MV)
+   kind    'mv'
    yt      YouTube video ID
    length  m:ss
    tools   product names, as in the YouTube title
@@ -71,10 +71,5 @@ window.WORKS = [
     id: '0001', label: 'MV 0001', title: '同時接続10人', sub: 'About Ten Online', lang: 'JP', kind: 'mv',
     yt: '-LidPJsmBTc', length: '2:48', tools: ['Suno', 'Midjourney', 'Seedance'],
     desc: 'One room, a home office: he writes for hundreds and streams mahjong for ten.',
-  },
-  {
-    id: 'wanted-by-heaven', label: 'Audio release', title: 'Wanted by Heaven', lang: 'EN', kind: 'audio',
-    yt: 'DC7V0MOs6sQ', length: '3:48', tools: ['Suno', 'ChatGPT', 'Kling'],
-    desc: 'Chinese folk metal. Outlaw women who fell from the sky as stars, a price on every head.',
   },
 ];

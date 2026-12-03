@@ -36,7 +36,6 @@ SOURCES = {
     "0003": ("0003-en-hamburger-hamburger", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
     "0002": ("0002-fr-je-marrete-pas", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
     "0001": ("0001-jp-doji-setsuzoku", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg", 60),
-    "wanted-by-heaven": ("songs/wanted-by-heaven", "[[]AI Music[]]*.mp4", "[[]AI Music[]]*Thumbnail[]].jpg", 60),
 }
 
 
