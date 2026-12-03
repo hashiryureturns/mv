@@ -11,6 +11,7 @@
    length  m:ss
    tools   product names, as in the YouTube title
    desc    one or two lines
+   startAt optional; second the hover sound starts from (default 60, where build_media.py cuts the loop)
    accent  optional; overrides the colour build_media.py took from the poster (js/media.js)
 */
 window.SITE = {

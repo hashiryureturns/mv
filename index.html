@@ -14,6 +14,8 @@
 <body data-station="hero">
 
 <canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ambient" width="64" height="36" aria-hidden="true"></canvas>
+<div id="hoverStage" aria-hidden="true"></div>
 <div class="veil" aria-hidden="true"></div>
 
 <div id="loader"><span id="loaderText">Opening the hall</span><i id="loaderBar"></i></div>
@@ -21,6 +23,7 @@
 <header class="top">
   <a class="brand" href="#" data-go="0"><b id="brandName"></b><span id="brandJp"></span></a>
   <nav>
+    <button id="btnSound" aria-pressed="false">Sound</button>
     <button id="btnAutoTop">Auto play</button>
     <button id="btnIndex">Index</button>
     <button data-go="end">About</button>
@@ -72,6 +75,7 @@
     <p><span id="thLabel"></span><b id="thTitle"></b></p>
     <button id="thClose">Close ✕</button>
   </div>
+  <canvas id="thAmbient" width="64" height="36" aria-hidden="true"></canvas>
   <div class="stage"><div id="stage"></div></div>
   <div class="th-bar">
     <button class="btn btn-s" id="thPrev">← Prev</button>

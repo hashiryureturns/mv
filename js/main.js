@@ -17,7 +17,9 @@ const WORKS = (window.WORKS || []).map(w => ({
 const N = WORKS.length, END = N + 1;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const S = { s: 0, target: 0, anchor: 0, focus: -1, lastInput: 0, narrow: false, SP: 22, sheet: null, auto: false, mx: 0, my: 0, hover: -1 };
+const TOUCH = matchMedia('(hover: none)').matches;
+const START = w => w.startAt ?? 60;
+const S = { muted: false, s: 0, target: 0, anchor: 0, focus: -1, lastInput: 0, narrow: false, SP: 22, sheet: null, auto: false, mx: 0, my: 0, hover: -1 };
 
 /* ------------------------------------------------------------------ page text */
 $('#brandName').textContent = $('#heroName').textContent = $('#aboutName').textContent = SITE.name || '';
@@ -226,6 +228,126 @@ function startLoop(p) {
   }, 350);
 }
 
+/* ------------------------------------------------------------------ hover: the real video, with sound, on the panel
+   A YouTube player is laid over the panel and warped to the four corners the panel projects to on screen.
+   It takes no pointer events, so the canvas under it still gets the hover and the click. */
+const HV = { i: -1, want: -1, since: 0, player: null, on: false, W: 1280, H: 720 };
+const hoverStage = $('#hoverStage');
+hoverStage.style.width = HV.W + 'px'; hoverStage.style.height = HV.H + 'px';
+const activated = () => navigator.userActivation ? navigator.userActivation.hasBeenActive : true;
+const silent = () => S.muted || !activated();
+
+function stopHover() {
+  if (HV.i < 0) return;
+  try { HV.player?.destroy(); } catch (e) {}
+  HV.player = null; HV.i = -1; HV.on = false;
+  hoverStage.classList.remove('on'); hoverStage.innerHTML = '';
+}
+async function startHover(i) {
+  stopHover(); HV.i = i;
+  const w = WORKS[i], holder = document.createElement('div'); hoverStage.append(holder);
+  const YT = await loadYT();
+  if (!YT || HV.i !== i || S.sheet) return;
+  HV.player = new YT.Player(holder, {
+    host: 'https://www.youtube-nocookie.com', videoId: w.yt, width: HV.W, height: HV.H,
+    playerVars: { autoplay: 1, start: Math.floor(START(w)), controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, mute: silent() ? 1 : 0 },
+    events: {
+      onReady: e => { e.target.setVolume(40); silent() ? e.target.mute() : e.target.unMute(); e.target.playVideo(); },
+      onStateChange: e => {
+        if (HV.i !== i) return;
+        // the player's own title bar shows for a moment when it starts; wait it out before showing the picture
+        if (e.data === 1 && !HV.on) { HV.on = true; if (vidPanel?.i === i) vid.currentTime = 0; setTimeout(() => HV.i === i && hoverStage.classList.add('on'), 600); }
+        if (e.data === 0) { e.target.seekTo(START(w), true); e.target.playVideo(); }   // loop instead of showing suggestions
+      },
+    },
+  });
+}
+
+/* Projective map from the player's rectangle onto the quad the panel covers (corners clockwise from top left). */
+function quadMatrix(q, W, H) {
+  const [x0, y0, x1, y1, x2, y2, x3, y3] = q;
+  const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
+  const den = dx1 * dy2 - dx2 * dy1;
+  const g = (dx3 * dy2 - dx2 * dy3) / den, h = (dx1 * dy3 - dx3 * dy1) / den;
+  const a = x1 - x0 + g * x1, b = x3 - x0 + h * x3, d = y1 - y0 + g * y1, e = y3 - y0 + h * y3;
+  return `matrix3d(${a / W},${d / W},0,${g / W},${b / H},${e / H},0,${h / H},0,0,1,0,${x0},${y0},0,1)`;
+}
+const _p = new THREE.Vector3();
+function screenQuad(p) {
+  camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert();
+  const q = [];
+  for (const [x, y] of [[-PW / 2, PH / 2], [PW / 2, PH / 2], [PW / 2, -PH / 2], [-PW / 2, -PH / 2]]) {
+    _p.set(x, y, 0.01).applyMatrix4(p.mesh.matrixWorld).project(camera);
+    if (_p.z > 1) return null;
+    q.push((_p.x * .5 + .5) * innerWidth, (-_p.y * .5 + .5) * innerHeight);
+  }
+  return q;
+}
+
+function updateHover(now) {
+  if (TOUCH) return;
+  const f = S.focus - 1;
+  const want = !S.sheet && f >= 0 && f < N && S.hover === f && Math.abs(S.s - S.focus) < .3 ? f : -1;
+  if (want !== HV.want) { HV.want = want; HV.since = now; }
+  if (want < 0 && HV.i >= 0 && now - HV.since > 260) stopHover();
+  if (want >= 0 && HV.i !== want && now - HV.since > 200) startHover(want);
+  if (HV.i < 0) return;
+  const p = panels[HV.i]; p.group.updateMatrixWorld(true);
+  const q = screenQuad(p);
+  if (!q) return hoverStage.classList.remove('on');
+  hoverStage.style.transform = quadMatrix(q, HV.W, HV.H);
+  return q;
+}
+
+/* ------------------------------------------------------------------ ambient: the playing video's colours over the room */
+const AMB = !TOUCH && !REDUCED && innerWidth >= 900;
+const ambEl = $('#ambient'), thAmbEl = $('#thAmbient');
+const ambCtx = ambEl.getContext('2d'), thAmbCtx = thAmbEl.getContext('2d');
+const thVid = document.createElement('video');            // the theater can't read YouTube's pixels, so it follows the work's loop
+thVid.muted = true; thVid.loop = true; thVid.playsInline = true;
+let ambT = 0;
+function ambDraw(ctx, v, now) {
+  if (v.readyState < 2 || !v.videoWidth) return;
+  // a slow drift over the frame, each frame laid over the last at low alpha so the colour flows rather than cuts
+  const vw = v.videoWidth, vh = v.videoHeight, z = 1.15 + .08 * Math.sin(now * .00025), sw = vw / z, sh = vh / z;
+  const sx = (vw - sw) * (.5 + .5 * Math.sin(now * .00017)), sy = (vh - sh) * (.5 + .5 * Math.cos(now * .00021));
+  ctx.globalAlpha = .3; ctx.drawImage(v, sx, sy, sw, sh, 0, 0, 64, 36);
+}
+function updateAmbient(now, q) {
+  if (!AMB) return;
+  const live = !S.sheet && vidPanel && vidTex && !vid.paused;
+  ambEl.classList.toggle('dim', !!live && !q); ambEl.classList.toggle('on', !!live && !!q);
+  const th = S.sheet === 'theater' && thVid.readyState >= 2;
+  thAmbEl.classList.toggle('on', th);
+  if (live) {
+    const qq = q || screenQuad(vidPanel);
+    if (qq) {
+      const xs = [qq[0], qq[2], qq[4], qq[6]], ys = [qq[1], qq[3], qq[5], qq[7]], st = ambEl.style;
+      // the canvas is 112% of the window, offset by 6%, so screen positions are mapped into its box
+      const bx = v => ((v + innerWidth * .06) / 1.12).toFixed(0) + 'px', by = v => ((v + innerHeight * .06) / 1.12).toFixed(0) + 'px';
+      st.setProperty('--cx', bx((Math.min(...xs) + Math.max(...xs)) / 2)); st.setProperty('--cy', by((Math.min(...ys) + Math.max(...ys)) / 2));
+      st.setProperty('--rx', ((Math.max(...xs) - Math.min(...xs)) / 2 / 1.12).toFixed(0) + 'px');
+      st.setProperty('--ry', ((Math.max(...ys) - Math.min(...ys)) / 2 / 1.12).toFixed(0) + 'px');
+    }
+  }
+  if (now - ambT < 60) return; ambT = now;
+  if (live) ambDraw(ambCtx, vid, now);
+  if (th) ambDraw(thAmbCtx, thVid, now);
+}
+
+/* ------------------------------------------------------------------ sound: browsers allow it only after a click or a key */
+const btnSound = $('#btnSound');
+function paintSound() {
+  const on = !silent();
+  btnSound.setAttribute('aria-pressed', on);
+  btnSound.textContent = !activated() ? 'Sound: click to enable' : on ? 'Sound on' : 'Sound off';
+  if (HV.player?.mute) on ? HV.player.unMute() : HV.player.mute();
+}
+btnSound.onclick = () => { if (activated() && btnSound.dataset.ready) S.muted = !S.muted; else S.muted = false; btnSound.dataset.ready = 1; paintSound(); };
+addEventListener('pointerdown', () => setTimeout(paintSound), true);
+addEventListener('keydown', () => setTimeout(paintSound), true);
+if (TOUCH) btnSound.hidden = true; else paintSound();
+
 /* ------------------------------------------------------------------ moving */
 function go(k, jump = false) {
   S.target = S.anchor = clamp(k, 0, END);
@@ -314,7 +436,7 @@ document.addEventListener('click', e => {
 
 /* ------------------------------------------------------------------ sheets: index and theater */
 function openSheet(name) {
-  closeSheet(); S.sheet = name; stopLoop();
+  closeSheet(); S.sheet = name; stopLoop(); stopHover();
   const el = $('#' + name); el.classList.add('open'); el.setAttribute('aria-hidden', 'false');
 }
 function closeSheet() {
@@ -342,7 +464,12 @@ function setAuto(on) {
   b.setAttribute('aria-pressed', on); b.textContent = `Auto play: ${on ? 'on' : 'off'}`;
 }
 async function openTheater(i, auto = S.auto) {
+  // clicking the picture you're listening to carries on from where the hover had got to
+  let from = 0;
+  if (HV.i === i && HV.player?.getCurrentTime) from = Math.floor(HV.player.getCurrentTime() || 0);
+  stopHover();
   thIndex = i; const w = WORKS[i];
+  if (AMB && w.loop) { thVid.src = w.loop; thVid.play().catch(() => {}); }
   if (S.sheet !== 'theater') { closeSheet(); S.sheet = 'theater'; stopLoop(); const el = $('#theater'); el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
   setAuto(auto);
   if (GL_OK) go(i + 1, true);
@@ -351,16 +478,16 @@ async function openTheater(i, auto = S.auto) {
   $('#thLink').href = `https://youtu.be/${w.yt}`;
   const YT = await loadYT();
   if (S.sheet !== 'theater' || thIndex !== i) return;
-  if (YT && player?.loadVideoById) { player.loadVideoById(w.yt); return; }
+  if (YT && player?.loadVideoById) { player.loadVideoById({ videoId: w.yt, startSeconds: from }); return; }
   const stage = $('#stage');
   if (!YT) {
-    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${w.yt}?autoplay=1&rel=0&playsinline=1&start=${from}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     return;
   }
   stage.innerHTML = '<div id="ytp"></div>';
   player = new YT.Player('ytp', {
     host: 'https://www.youtube-nocookie.com', videoId: w.yt, width: '100%', height: '100%',
-    playerVars: { autoplay: 1, rel: 0, playsinline: 1 },
+    playerVars: { autoplay: 1, rel: 0, playsinline: 1, start: from },
     events: {
       onStateChange: e => { if (e.data === 0 && S.auto) { if (thIndex < N - 1) openTheater(thIndex + 1, true); else setAuto(false); } },
       onError: () => { if (S.auto && thIndex < N - 1) openTheater(thIndex + 1, true); },
@@ -370,6 +497,7 @@ async function openTheater(i, auto = S.auto) {
 function endTheater() {
   try { player?.destroy?.(); } catch (e) {}
   player = null; $('#stage').innerHTML = '';
+  thVid.pause(); thVid.removeAttribute('src'); thVid.load();
   const el = $('#theater'); el.classList.remove('open'); el.setAttribute('aria-hidden', 'true');
   S.sheet = GL_OK ? null : 'index';
   if (S.focus >= 1 && S.focus <= N) { document.documentElement.style.setProperty('--accent', WORKS[S.focus - 1].accent); if (GL_OK) startLoop(panels[S.focus - 1]); }
@@ -434,6 +562,7 @@ function frame(now) {
     p.glow.material.opacity = a * (.05 + .3 * f);
     p.pool.material.opacity = a * (.1 + .42 * f);
   }
+  updateAmbient(now, updateHover(now));
   if (decor) decor.userData.dust.position.y = Math.sin(now * .00025) * .35;
   renderer.render(scene, camera);
 }
