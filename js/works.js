@@ -53,7 +53,7 @@ window.WORKS = [
   {
     id: '0005', label: 'MV 0005', title: 'Out of My Way!', lang: 'EN', kind: 'mv',
     yt: 'tDfSh5x6Gh8', length: '2:26', startAt: 35, tools: ['Suno', 'Midjourney', 'Vidu'],
-    desc: 'Made for our daughter, as a sequel to 0002. She kept rewatching the scene where the hedgehog comes in, so this time the hedgehog is the hero.',
+    desc: 'Made for our daughter, as a sequel to the French video of our anniversary trilogy. She kept rewatching the scene where the hedgehog comes in, so now the hedgehog is the hero.',
   },
   {
     id: '0004', label: 'MV 0004', title: 'Not Alone', lang: 'EN', kind: 'mv',
