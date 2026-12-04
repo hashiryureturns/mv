@@ -24,8 +24,8 @@ window.SITE = {
   links: [
     { label: 'YouTube', url: 'https://www.youtube.com/@hashiryureturns' },
     { label: 'X', url: 'https://x.com/hashiryureturns' },
-    { label: 'note', url: 'https://note.com/hashiryureturns' },
-    { label: 'Medium', url: 'https://medium.com/@hashiryureturns' },
+    { label: 'note', url: 'https://note.com/hashiryureturns/m/m9ad0550988be' },
+    { label: 'Medium', url: 'https://hashiryureturns.medium.com/' },
   ],
 };
 
