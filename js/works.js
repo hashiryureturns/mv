@@ -10,7 +10,9 @@
    yt      YouTube video ID
    length  m:ss
    tools   product names, as in the YouTube title
-   desc    up to three lines: what the video can't show (the source story, why it was made, how)
+   desc    up to three lines: what the video can't show. First the origin, then the turn or the test.
+           A source is named "Built on the <country> <kind> <title>" (the French film Amélie);
+           a work made for someone starts "Made for", the anniversary trilogy "Our wedding anniversary, n of 3"
    startAt second the first chorus starts, rounded down. The hover sound and the loop both start here
    accent  optional; overrides the colour build_media.py took from the poster (js/media.js)
 */
@@ -31,46 +33,46 @@ window.WORKS = [
   {
     id: '0009', label: 'MV 0009', title: 'Little Marionette', lang: 'EN', kind: 'mv',
     yt: 'Gyb7VqaP9f4', length: '3:28', startAt: 69, tools: ['Suno', 'ChatGPT', 'Vidu'],
-    desc: 'Built on Amélie. Every kind thing she does in the film stays; only the reason changes. She helps people to watch them move, and you are her last puppet.',
+    desc: 'Built on the French film Amélie, with her kindness turned into control. Every good deed from the film stays; only the reason changes: she likes to watch people move.',
   },
   {
     id: '0008', label: 'MV 0008', title: 'Rapier Rouge', lang: 'EN', kind: 'mv',
     yt: 'TbV_F9KWWFE', length: '3:02', startAt: 65, tools: ['Suno', 'ChatGPT', 'Vidu'],
-    desc: 'The Three Musketeers as three women, their loyalty turned into pride. Summoned as heroes to another world, they save no one and take it for themselves.',
+    desc: 'Built on the French novel The Three Musketeers, with loyalty and friendship turned into pride and pleasure. Sung in English and French, switching inside a line.',
   },
   {
     id: '0007', label: 'MV 0007', title: 'Butterfly Dream', lang: 'EN', kind: 'mv',
     yt: '7o0hsSCX9jA', length: '3:30', startAt: 43, tools: ['Suno', 'Midjourney', 'Vidu'],
-    desc: "Built on Zhuangzi's butterfly dream, the man who woke unsure if he was a butterfly dreaming of a man. An original story with the same riddle: was she ever there?",
+    desc: "Built on the Chinese fable of Zhuangzi's butterfly dream: a man dreams he is a butterfly and wakes unsure which one he is. Made to see if a slow ballad can hold the eye.",
   },
   {
     id: '0006', label: 'MV 0006', title: 'Steel in Bloom', lang: 'EN', kind: 'mv',
     yt: 'CfOGKtH2vKI', length: '3:38', startAt: 68, tools: ['Suno', 'Midjourney', 'Vidu'],
-    desc: "My first edit in Final Cut Pro, after iMovie hit its limits. A study in making a fight look fast, held together by a fighting game's rounds and K.O.",
+    desc: 'My first edit in Final Cut Pro. I packed in 42 editing techniques the pros use, to see if that alone makes a video look professional. It got halfway.',
   },
   {
     id: '0005', label: 'MV 0005', title: 'Out of My Way!', lang: 'EN', kind: 'mv',
     yt: 'tDfSh5x6Gh8', length: '2:26', startAt: 35, tools: ['Suno', 'Midjourney', 'Vidu'],
-    desc: "Made for our daughter, a sequel to 0002. She kept replaying the hedgehog's entrance there, so here she is the hedgehog and the hero, at the 172 BPM she likes.",
+    desc: 'Made for our daughter, as a sequel to 0002. She kept rewatching the scene where the hedgehog comes in, so this time the hedgehog is the hero.',
   },
   {
     id: '0004', label: 'MV 0004', title: 'Not Alone', lang: 'EN', kind: 'mv',
     yt: '_w9ba2ul8fI', length: '3:22', startAt: 48, tools: ['Suno', 'Midjourney', 'Vidu'],
-    desc: 'An original song on the first Dragon Quest, with no names from the game. One of three songs I wrote on that story, each with its own sound; this is the quiet one.',
+    desc: 'Built on the Japanese game Dragon Quest, the first one. The rule was that no character appears twice, to see how fast an AI MV can be made: three days.',
   },
   {
     id: '0003', label: 'MV 0003', title: 'Hamburger Hamburger', lang: 'EN', kind: 'mv',
     yt: 'S67cE91-6NI', length: '2:36', startAt: 39, tools: ['Gemini', 'Seedance'],
-    desc: "Wedding anniversary, 3 of 3: the parents' side of the year, the only one with no grief in it. OiiOii's full-auto mode made it from the song alone, in a few hours.",
+    desc: "Our wedding anniversary, 3 of 3: the kids' year, sung by the two of us in turns. The only one made hands-off: OiiOii's full-auto mode built it from the song alone.",
   },
   {
     id: '0002', label: 'MV 0002', title: 'Je m\'arrête pas', sub: 'I Don\'t Stop', lang: 'FR', kind: 'mv',
     yt: '472scJ16qbg', length: '2:07', startAt: 33, tools: ['Suno', 'Midjourney', 'Vidu'],
-    desc: "Wedding anniversary, 2 of 3: my wife's year as a French isekai adventure. Under the action are her everyday fights and the loss of our dog, Daru. Over 100 hours.",
+    desc: "Our wedding anniversary, 2 of 3: my wife's year, as her adventure with a katana in a medieval France. Under the action are her everyday fights and a loss.",
   },
   {
     id: '0001', label: 'MV 0001', title: '同時接続10人', sub: 'About Ten Online', lang: 'JP', kind: 'mv',
     yt: '-LidPJsmBTc', length: '2:48', startAt: 37, tools: ['Suno', 'Midjourney', 'Seedance'],
-    desc: "Wedding anniversary, 1 of 3: my side of the year, for our 21st. I write for hundreds and stream mahjong for ten, and on our anniversary night I don't go live.",
+    desc: "Our wedding anniversary, 1 of 3, and the first AI MVs I made, as a gift to my wife. My year: I stream mahjong for ten people, and on that night I don't go live.",
   },
 ];
