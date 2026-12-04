@@ -83,6 +83,7 @@ body[data-side="left"] #info { right: calc(var(--pad) + 3vw); }
 .count b { font-weight: 500; font-size: 44px; color: var(--accent); margin-right: 8px; transition: color .6s; }
 .label { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim); }
 #info h2 { font: 500 clamp(40px, 5.2vw, 84px)/.98 var(--serif); text-wrap: balance; }
+#info .desc { max-width: 54ch; }
 #info .sub { font: italic 500 clamp(18px, 1.7vw, 24px) var(--serif); color: var(--dim); }
 #info .sub:empty { display: none; }
 .meta { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--faint); }
