@@ -23,6 +23,7 @@ window.SITE = {
   about: 'Lyrics and concept by Hashiryu Returns. Each song gets a world of its own, and each video is a study in something new.',
   links: [
     { label: 'YouTube', url: 'https://www.youtube.com/@hashiryureturns' },
+    { label: 'Spotify', url: 'https://open.spotify.com/artist/4Zxyyhc2t76m9XZUipG9PC' },
     { label: 'X', url: 'https://x.com/hashiryureturns' },
     { label: 'note', url: 'https://note.com/hashiryureturns/m/m9ad0550988be' },
     { label: 'Medium', url: 'https://hashiryureturns.medium.com/' },
