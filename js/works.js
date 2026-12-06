@@ -9,7 +9,7 @@
    kind    'mv'
    yt      YouTube video ID
    length  m:ss
-   tools   product names, as in the YouTube title
+   tools   product names (Suno, Midjourney, Vidu), not model versions
    desc    up to three lines: what the video can't show. First the origin, then the turn or the test.
            A source is named "Built on the <country> <kind> <title>" (the French film Amélie);
            a work made for someone starts "Made for", the anniversary trilogy "Our wedding anniversary, n of 3"
