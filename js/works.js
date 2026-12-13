@@ -59,7 +59,7 @@ window.WORKS = [
   },
   {
     id: '0006', label: 'MV 0006', title: 'Steel in Bloom', lang: 'EN', kind: 'mv',
-    yt: 'CfOGKtH2vKI', length: '3:38', startAt: 69, tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: 'CfOGKtH2vKI', length: '3:38', startAt: 68, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'My first edit in Final Cut Pro. I packed in 42 editing techniques the pros use, to see if that alone makes a video look professional. It got halfway.',
   },
   {
