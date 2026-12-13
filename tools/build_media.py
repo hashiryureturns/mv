@@ -28,6 +28,8 @@ LOOP_SECONDS = 8
 
 # id: (song folder, video file pattern, thumbnail pattern). The loop starts at the work's startAt in js/works.js.
 SOURCES = {
+    "0011": ("0011-en-i-hide", "*[[]Official Music Video[]].mov", "*[[]Thumbnail[]].jpg"),
+    "0010": ("0010-en-uncalled", "*[[]Official Music Video[]].mov", "*[[]Thumbnail[]].jpg"),
     "0009": ("0009-en-little-marionette", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
     "0008": ("0008-en-rapier-rouge", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
     "0007": ("0007-en-butterfly-dream", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),

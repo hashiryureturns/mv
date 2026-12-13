@@ -13,7 +13,8 @@
    desc    up to three lines: what the video can't show. First the origin, then the turn or the test.
            A source is named "Built on the <country> <kind> <title>" (the French film Amélie);
            a work made for someone starts "Made for", the anniversary trilogy "Our wedding anniversary, n of 3"
-   startAt second the first chorus starts, rounded down. The hover sound and the loop both start here
+   startAt one second before the first chorus: the Spotify preview clip time (published-works/Spotify/README.md)
+           minus 1. The hover sound and the loop both start here
    accent  optional; overrides the colour build_media.py took from the poster (js/media.js)
 */
 window.SITE = {
@@ -31,6 +32,16 @@ window.SITE = {
 };
 
 window.WORKS = [
+  {
+    id: '0011', label: 'MV 0011', title: 'I Hide', lang: 'EN', kind: 'mv',
+    yt: 'uH-f39jFVoA', length: '3:31', startAt: 61, tools: ['Suno', 'ChatGPT', 'MiniMax'],
+    desc: "Built on the Swiss novel Heidi, with the girl from the Alps grown into a banker who hides money up the mountain. Every line about the air, the snow and the goats is also a finance term; on screen is what each one means to a banker.",
+  },
+  {
+    id: '0010', label: 'MV 0010', title: 'Uncalled', lang: 'EN', kind: 'mv',
+    yt: 'MN_R5hjBIcI', length: '3:21', startAt: 46, tools: ['Suno', 'ChatGPT', 'Seedance'],
+    desc: "The sequel to Rapier Rouge: the sky took the Three Musketeers and nobody called d'Artagnan, so she learned to call them back, to fight them. A second try at the battle video Steel in Bloom couldn't be: seven fights, half the running time.",
+  },
   {
     id: '0009', label: 'MV 0009', title: 'Little Marionette', lang: 'EN', kind: 'mv',
     yt: 'Gyb7VqaP9f4', length: '3:28', startAt: 69, tools: ['Suno', 'ChatGPT', 'Vidu'],
