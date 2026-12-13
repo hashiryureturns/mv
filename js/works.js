@@ -64,7 +64,7 @@ window.WORKS = [
   },
   {
     id: '0005', label: 'MV 0005', title: 'Out of My Way!', lang: 'EN', kind: 'mv',
-    yt: 'tDfSh5x6Gh8', length: '2:26', startAt: 36, tools: ['Suno', 'Midjourney', 'Vidu'],
+    yt: 'tDfSh5x6Gh8', length: '2:26', startAt: 35, tools: ['Suno', 'Midjourney', 'Vidu'],
     desc: 'Made for our daughter, as a sequel to the French video of our anniversary trilogy. She kept rewatching the scene where the hedgehog comes in, so now the hedgehog is the hero.',
   },
   {
@@ -74,7 +74,7 @@ window.WORKS = [
   },
   {
     id: '0003', label: 'MV 0003', title: 'Hamburger Hamburger', lang: 'EN', kind: 'mv',
-    yt: 'S67cE91-6NI', length: '2:36', startAt: 40, tools: ['Gemini', 'Seedance'],
+    yt: 'S67cE91-6NI', length: '2:36', startAt: 39, tools: ['Gemini', 'Seedance'],
     desc: "Our wedding anniversary, 3 of 3: the kids' year, sung by the two of us in turns. The only one made hands-off: OiiOii's full-auto mode built it from the song alone.",
   },
   {
@@ -84,7 +84,7 @@ window.WORKS = [
   },
   {
     id: '0001', label: 'MV 0001', title: '同時接続10人', sub: 'About Ten Online', lang: 'JP', kind: 'mv',
-    yt: '-LidPJsmBTc', length: '2:48', startAt: 38, tools: ['Suno', 'Midjourney', 'Seedance'],
+    yt: '-LidPJsmBTc', length: '2:48', startAt: 37, tools: ['Suno', 'Midjourney', 'Seedance'],
     desc: "Our wedding anniversary, 1 of 3, and the first AI MVs I made, as a gift to my wife. My year: I stream mahjong for ten people, and on that night I don't go live.",
   },
 ];
