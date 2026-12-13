@@ -16,6 +16,7 @@ import json
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 import imageio_ffmpeg
@@ -26,19 +27,19 @@ MV = SITE.parent / "music-videos"
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 LOOP_SECONDS = 8
 
-# id: (song folder, video file pattern, thumbnail pattern). The loop starts at the work's startAt in js/works.js.
+# id: (song folder, title as in the export's file name). The loop starts at the work's startAt in js/works.js.
 SOURCES = {
-    "0011": ("0011-en-i-hide", "*[[]Official Music Video[]].mov", "*[[]Thumbnail[]].jpg"),
-    "0010": ("0010-en-uncalled", "*[[]Official Music Video[]].mov", "*[[]Thumbnail[]].jpg"),
-    "0009": ("0009-en-little-marionette", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0008": ("0008-en-rapier-rouge", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0007": ("0007-en-butterfly-dream", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0006": ("0006-en-steel-in-bloom", "[[]AI MV[]]*.mov", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0005": ("0005-en-out-of-my-way", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0004": ("0004-en-not-alone", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0003": ("0003-en-hamburger-hamburger", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0002": ("0002-fr-je-marrete-pas", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
-    "0001": ("0001-jp-doji-setsuzoku", "[[]AI MV[]]*.mp4", "[[]AI MV[]]*Thumbnail[]].jpg"),
+    "0011": ("0011-en-i-hide", "I Hide"),
+    "0010": ("0010-en-uncalled", "Uncalled"),
+    "0009": ("0009-en-little-marionette", "Little Marionette"),
+    "0008": ("0008-en-rapier-rouge", "Rapier Rouge"),
+    "0007": ("0007-en-butterfly-dream", "Butterfly Dream"),
+    "0006": ("0006-en-steel-in-bloom", "Steel in Bloom"),
+    "0005": ("0005-en-out-of-my-way", "Out of My Way!"),
+    "0004": ("0004-en-not-alone", "Not Alone"),
+    "0003": ("0003-en-hamburger-hamburger", "Hamburger Hamburger"),
+    "0002": ("0002-fr-je-marrete-pas", "Je m'arrête pas"),
+    "0001": ("0001-jp-doji-setsuzoku", "同時接続10人"),
 }
 
 
@@ -51,7 +52,8 @@ def start_of(wid):
 
 
 def one(folder, pattern):
-    hits = sorted(glob.glob(str(MV / folder / "exports" / "final" / pattern)))
+    base = MV / folder / "exports" / "final"
+    hits = sorted({h for form in ("NFC", "NFD") for h in glob.glob(str(base / unicodedata.normalize(form, pattern)))})
     if len(hits) != 1:
         sys.exit(f"{folder}: expected one file for {pattern}, found {len(hits)}")
     return hits[0]
@@ -88,7 +90,9 @@ def main():
         media = json.loads(media_js.read_text().split("=", 1)[1].rstrip().rstrip(";"))
 
     for wid in ids:
-        folder, vpat, tpat = SOURCES[wid]
+        folder, title = SOURCES[wid]
+        stem = "Hashiryu Returns - " + glob.escape(title)
+        vpat, tpat = stem + " [[]Official Music Video[]].*", stem + " [[]Thumbnail[]].jpg"
         at = start_of(wid)
         poster = SITE / "assets" / "posters" / f"{wid}.jpg"
         loop = SITE / "assets" / "loops" / f"{wid}.mp4"
