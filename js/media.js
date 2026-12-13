@@ -1,7 +1,7 @@
 /* Made by tools/build_media.py. Don't edit: set `accent` on the work in works.js instead. */
 window.MEDIA = {
   "0009": {
-    "accent": "#ed4f55"
+    "accent": "#ee4f55"
   },
   "0008": {
     "accent": "#ea535c"

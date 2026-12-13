@@ -44,7 +44,7 @@ window.WORKS = [
   },
   {
     id: '0009', label: 'MV 0009', title: 'Little Marionette', lang: 'EN', kind: 'mv',
-    yt: 'Gyb7VqaP9f4', length: '3:28', startAt: 70, tools: ['Suno', 'ChatGPT', 'Vidu'],
+    yt: 'Gyb7VqaP9f4', length: '3:28', startAt: 69, tools: ['Suno', 'ChatGPT', 'Vidu'],
     desc: 'Built on the French film Amélie, with her kindness turned into control. Every good deed from the film stays; only the reason changes: she likes to watch people move.',
   },
   {
