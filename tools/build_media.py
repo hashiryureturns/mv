@@ -29,6 +29,7 @@ LOOP_SECONDS = 8
 
 # id: (song folder, title as in the export's file name). The loop starts at the work's startAt in js/works.js.
 SOURCES = {
+    "0012": ("0012-en-wanted-by-heaven", "Wanted by Heaven"),
     "0011": ("0011-en-i-hide", "I Hide"),
     "0010": ("0010-en-uncalled", "Uncalled"),
     "0009": ("0009-en-little-marionette", "Little Marionette"),

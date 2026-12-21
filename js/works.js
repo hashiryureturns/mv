@@ -33,13 +33,18 @@ window.SITE = {
 
 window.WORKS = [
   {
+    id: '0012', label: 'MV 0012', title: 'Wanted by Heaven', lang: 'EN', kind: 'mv',
+    yt: '5yIJ-KRcwD0', length: '3:48', startAt: 105, tools: ['Suno', 'Midjourney', 'Seedance'],
+    desc: "Built on the Chinese novel Water Margin: the stars thrown out of heaven wake as women in four ages of China and fight their way home. A third try at a battle video, and the first where the fights came out as I pictured them.",
+  },
+  {
     id: '0011', label: 'MV 0011', title: 'I Hide', lang: 'EN', kind: 'mv',
     yt: 'uH-f39jFVoA', length: '3:31', startAt: 62, tools: ['Suno', 'ChatGPT', 'MiniMax'],
     desc: "Built on the Swiss novel Heidi, with the girl from the Alps grown into a banker who hides money up the mountain. Every line about the air, the snow and the goats is also a finance term; on screen is what each one means to a banker.",
   },
   {
     id: '0010', label: 'MV 0010', title: 'Uncalled', lang: 'EN', kind: 'mv',
-    yt: 'MN_R5hjBIcI', length: '3:21', startAt: 47, tools: ['Suno', 'ChatGPT', 'Seedance'],
+    yt: 'acv8M000AE8', length: '3:21', startAt: 47, tools: ['Suno', 'ChatGPT', 'Seedance'],
     desc: "The sequel to Rapier Rouge: the sky took the Three Musketeers and nobody called d'Artagnan, so she learned to call them back, to fight them. A second try at the battle video Steel in Bloom couldn't be: seven fights, half the running time.",
   },
   {

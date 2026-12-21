@@ -32,5 +32,8 @@ window.MEDIA = {
   },
   "0011": {
     "accent": "#d8b064"
+  },
+  "0012": {
+    "accent": "#cfa46e"
   }
 };
