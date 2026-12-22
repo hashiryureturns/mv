@@ -34,7 +34,7 @@ window.SITE = {
 window.WORKS = [
   {
     id: '0012', label: 'MV 0012', title: 'Wanted by Heaven', lang: 'EN', kind: 'mv',
-    yt: '5yIJ-KRcwD0', length: '3:48', startAt: 105, tools: ['Suno', 'Midjourney', 'Seedance'],
+    yt: 'uk9L5PwyZp8', length: '3:48', startAt: 105, tools: ['Suno', 'Midjourney', 'Seedance'],
     desc: "Built on the Chinese novel Water Margin: the stars thrown out of heaven wake as women in four ages of China and fight their way home. A third try at a battle video, and the first where the fights came out as I pictured them.",
   },
   {
